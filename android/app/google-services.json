@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "224149933486",
+    "project_id": "project-adeb7",
+    "storage_bucket": "project-adeb7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:224149933486:android:312cd60fd3e7aa98c6cc3f",
+        "android_client_info": {
+          "package_name": "com.example.firebase_pracitt"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "224149933486-hsemsta8pufr9rk77455vnsg860dnqeb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA18Le45MR0U8j_B8_TocvR_wuzbCMGqdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "224149933486-hsemsta8pufr9rk77455vnsg860dnqeb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
