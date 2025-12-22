@@ -66,10 +66,10 @@ class AddDonorPage extends StatelessWidget {
   child: DropdownButtonFormField<String>(
     decoration: InputDecoration(
       filled: true,
-      fillColor: const Color.fromARGB(255, 207, 222, 236), // same background
+      fillColor: const Color.fromARGB(255, 207, 222, 236),
       labelText: 'Blood Group',
       labelStyle: const TextStyle(
-        color: Color.fromARGB(255, 108, 124, 137), // label color
+        color: Color.fromARGB(255, 108, 124, 137),
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

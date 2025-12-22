@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "224149933486-iqjtim01a896913aic5j1nooe5vavfdh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.firebase_pracitt",
+            "certificate_hash": "ce6375a8af7c26709e7fbd12977071356d4eab05"
+          }
+        },
+        {
           "client_id": "224149933486-hsemsta8pufr9rk77455vnsg860dnqeb.apps.googleusercontent.com",
           "client_type": 3
         }

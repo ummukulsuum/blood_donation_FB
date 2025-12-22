@@ -1,5 +1,6 @@
 import 'package:firebase_pracitt/screens/home.dart';
 import 'package:firebase_pracitt/screens/register.dart';
+import 'package:firebase_pracitt/services/google_auth_ser.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -41,7 +42,6 @@ class LoginPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // EMAIL
               Material(
                 elevation: 2,
                 borderRadius: BorderRadius.circular(12),
@@ -68,7 +68,6 @@ class LoginPage extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // PASSWORD
               Material(
                 elevation: 2,
                 borderRadius: BorderRadius.circular(12),
@@ -96,14 +95,12 @@ class LoginPage extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              // LOGIN BUTTON
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        const Color.fromARGB(255, 236, 246, 255),
+                    backgroundColor: const Color.fromARGB(255, 236, 246, 255),
                     elevation: 2,
                   ),
                   child: const Text(
@@ -115,24 +112,63 @@ class LoginPage extends StatelessWidget {
                   ),
                   onPressed: () async {
                     try {
-                      await FirebaseAuth.instance
-                          .signInWithEmailAndPassword(
+                      await FirebaseAuth.instance.signInWithEmailAndPassword(
                         email: emailController.text.trim(),
                         password: passwordController.text.trim(),
                       );
 
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => const Home(),
-                        ),
+                        MaterialPageRoute(builder: (context) => const Home()),
                       );
                     } on FirebaseAuthException catch (e) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(e.message ?? 'Login failed'),
-                        ),
+                        SnackBar(content: Text(e.message ?? 'Login failed')),
                       );
+                    }
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    elevation: 2,
+                  ),
+
+                  icon: Image.asset(
+                    'assets/images/Google_logo.webp',
+                    height: 24,
+                    width: 24,
+                    fit: BoxFit.contain,
+                  ),
+
+                  label: const Text(
+                    'Sign in with Google',
+                    style: TextStyle(fontSize: 16, color: Colors.black87),
+                  ),
+
+                  onPressed: () async {
+                    try {
+                      final googleAuthService = GoogleAuthService();
+                      final userCredential = await googleAuthService
+                          .signInWithGoogle();
+
+                      if (userCredential != null) {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) => const Home()),
+                        );
+                      }
+                    } catch (e) {
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(SnackBar(content: Text(e.toString())));
                     }
                   },
                 ),

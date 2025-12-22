@@ -42,7 +42,6 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // NAME
               Material(
                 elevation: 2,
                 borderRadius: BorderRadius.circular(12),
@@ -68,7 +67,6 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 15),
 
-              // EMAIL
               Material(
                 elevation: 2,
                 borderRadius: BorderRadius.circular(12),
@@ -94,7 +92,6 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 15),
 
-              // PASSWORD
               Material(
                 elevation: 2,
                 borderRadius: BorderRadius.circular(12),
@@ -121,7 +118,6 @@ class RegisterPage extends StatelessWidget {
               ),
               const SizedBox(height: 25),
 
-              // REGISTER BUTTON
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -139,7 +135,6 @@ class RegisterPage extends StatelessWidget {
                   ),
                   onPressed: () async {
                     try {
-                      // 1. Create user in Firebase Auth
                       UserCredential userCredential =
                           await FirebaseAuth.instance
                               .createUserWithEmailAndPassword(
@@ -147,7 +142,6 @@ class RegisterPage extends StatelessWidget {
                         password: passwordController.text.trim(),
                       );
 
-                      // 2. Save user data in Firestore
                       await FirebaseFirestore.instance
                           .collection('users')
                           .doc(userCredential.user!.uid)
@@ -158,7 +152,6 @@ class RegisterPage extends StatelessWidget {
                         'createdAt': Timestamp.now(),
                       });
 
-                      // 3. Navigate to Login Page
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(

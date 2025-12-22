@@ -1,5 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_pracitt/screens/auth_wrapper.dart';
+import 'package:firebase_pracitt/widget/auth_wrapper.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
